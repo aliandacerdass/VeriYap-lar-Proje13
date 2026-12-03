@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turnuva Sıralama Tablosu</title>
+<link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+<header class="ust">
+  <div class="kap">
+    <h1>Turnuva sıralama tablosu</h1>
+    <p>Her işlem dengesiz BST, AVL ve sıralı dizi üzerinde aynı anda yapılır. Ziyaret edilen düğümler sarı, bulunan kayıt kırmızı gösterilir.</p>
+    <nav class="sekmeler" role="tablist">
+      <button id="sekmeSim" role="tab" aria-selected="true">Simülasyon</button>
+      <button id="sekmeDeney" role="tab" aria-selected="false">Deney</button>
+    </nav>
+  </div>
+</header>
+
+<main class="kap">
+  <section id="simulasyon">
+    <form id="kontrol" class="panel kontrol" autocomplete="off">
+      <fieldset>
+        <legend>Oyuncu</legend>
+        <label>No <input id="oyuncu" type="number" min="1" step="1" value="1" required></label>
+        <label>Puan <input id="puan" type="number" step="1" value="100"></label>
+        <button type="submit" id="btnGuncelle">Puan ekle / güncelle</button>
+        <button type="button" id="btnSira">Sıram kaçıncı?</button>
+        <button type="button" id="btnSil">Sil</button>
+      </fieldset>
+      <fieldset>
+        <legend>Sorgular</legend>
+        <label>X <input id="x" type="number" value="50"></label>
+        <label>Y <input id="y" type="number" value="120"></label>
+        <button type="button" id="btnAralik">Puanı X–Y arası</button>
+        <button type="button" id="btnIlk10">İlk 10 (ağaç)</button>
+        <button type="button" id="btnIlk10Heap">İlk 10 (heap)</button>
+      </fieldset>
+      <fieldset>
+        <legend>Hazır veri</legend>
+        <button type="button" id="btnBirArtan">+1 artan puanlı oyuncu</button>
+        <button type="button" id="btnArtan">15 artan</button>
+        <button type="button" id="btnRastgele">15 rastgele</button>
+        <button type="button" id="btnTemizle" class="ikincil">Temizle</button>
+      </fieldset>
+    </form>
+
+    <div class="agaclar">
+      <article class="panel" data-yapi="BST">
+        <header><h2>Dengesiz BST</h2><div class="olcu"><span>yükseklik <b data-alan="yukseklik">0</b></span><span>son işlem <b data-alan="son">0</b> karş.</span><span>toplam <b data-alan="toplam">0</b></span></div></header>
+        <div class="cizim"><svg aria-label="BST çizimi"></svg></div>
+      </article>
+      <article class="panel" data-yapi="AVL">
+        <header><h2>AVL ağacı</h2><div class="olcu"><span>yükseklik <b data-alan="yukseklik">0</b></span><span>son işlem <b data-alan="son">0</b> karş.</span><span>rotasyon <b data-alan="rotasyon">0</b></span></div></header>
+        <div class="cizim"><svg aria-label="AVL çizimi"></svg></div>
+      </article>
+    </div>
+
+    <article class="panel" data-yapi="Sıralı dizi">
+      <header><h2>Alternatif: sıralı dizi</h2><div class="olcu"><span>son işlem <b data-alan="son">0</b> karş.</span><span>kaydırılan eleman <b data-alan="kaydirma">0</b></span></div></header>
+      <div id="diziGorunum" class="hucreler"></div>
+    </article>
+
+    <div class="alt">
+      <article class="panel"><h2>Sonuç</h2><div id="sonuc" class="bos">Bir işlem yapın.</div></article>
+      <article class="panel"><h2>Heap dizisi</h2><div id="heapGorunum" class="hucreler bos">“İlk 10 (heap)” ile dolar.</div></article>
+      <article class="panel"><h2>İşlem günlüğü</h2><ol id="gunluk" reversed></ol></article>
+    </div>
+  </section>
+
+  <section id="deney" hidden>
+    <div class="panel">
+      <h2>BST, AVL ve sıralı dizi: 100'den 10.000 kayda</h2>
+      <p>Artan ve rastgele puanlı veriyle ekleme maliyeti, yükseklik, sıra sorgusu ve ilk 10 süreleri ölçülür. Terminalde <code>npm run deney</code> aynı ölçümü CSV'ye yazar.</p>
+      <button id="btnDeney">Deneyi çalıştır</button>
+      <span id="deneyDurum" class="ince"></span>
+      <div id="grafikler" class="grafikler"></div>
+      <div class="kaydir"><table id="deneyTablo"></table></div>
+    </div>
+  </section>
+</main>
+
+<script type="module" src="src/gorsel/uygulama.js"></script>
+</body>
+</html>

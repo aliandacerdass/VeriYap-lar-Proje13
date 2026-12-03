@@ -1,58 +1,64 @@
 # Proje 13: Turnuva Sıralama Tablosu ve Oyuncu Sıra İstatistiği
 
-Çevrimiçi bir oyun için canlı sıralama tablosu. Puanlar değiştikçe tablo
-güncellenir; **"sıram kaçıncı?"**, **"ilk 10 kim?"** ve **"puanı X ile Y
-arasındakiler"** sorguları hızlı yanıtlanır. Dengesiz BST ile AVL ağacının
-yüksekliği ve işlem maliyeti, artan puanlı veriyle karşılaştırılır.
+Çevrimiçi bir oyun için canlı sıralama tablosu, **web tabanlı etkileşimli bir
+simülasyon** olarak. Puanlar değiştikçe tablo güncellenir; **"sıram
+kaçıncı?"**, **"ilk 10 kim?"** ve **"puanı X ile Y arasındakiler"** sorguları
+hızlı yanıtlanır. Her işlem dengesiz BST, AVL ve sıralı dizi üzerinde aynı
+anda yapılır; ağaçlar, ziyaret edilen düğümler, rotasyonlar ve heap dizisi
+ekranda izlenir.
 
-Odak veri yapıları: **BST, AVL ağacı, Heap**. Hepsi elle yazılır; Python'un
-hazır yapıları (`heapq`, `bisect`, `sortedcontainers`) yalnızca testlerde
-doğrulama için kullanılır.
+Odak veri yapıları: **BST, AVL ağacı, Heap**. Hepsi elle yazılır.
+Bağımlılık yok: tarayıcı için düz HTML/CSS/JavaScript (ES modülleri),
+testler ve deney için Node.js.
 
-## Hocanın istedikleri → nerede?
+**Teslim: 18 Aralık 2026.** Sunumlar 14. haftada.
 
-| İstek | Dosya |
+## Şartlar → nerede?
+
+| Şart | Karşılayan |
 |---|---|
-| Puan ekleme / güncelleme | `tablo.py` → `SiralamaTablosu.puan_guncelle` |
-| İlk 10 listesi | `ortak/arayuz.py` → `ilk_k`, `heap/min_heap.py` → `ilk_k_heap` |
-| Sıra sorgusu (alt ağaç boyutu) | `ortak/arayuz.py` → `sira`, `Dugum.boyut` |
-| Puanı X–Y arasındakiler | `ortak/arayuz.py` → `aralik` |
-| BST | `agaclar/bst.py` |
-| AVL | `agaclar/avl.py` |
-| Heap | `heap/min_heap.py` |
-| BST ve AVL yükseklik/maliyet karşılaştırması | `deney/olcum.py`, `deney/grafik.py` |
+| Puan ekleme / güncelleme | `src/tablo.js` → `puanGuncelle` |
+| İlk 10 listesi | `src/ortak/arayuz.js` → `ilkK`; `src/heap/minHeap.js` → `ilkKHeap` |
+| Sıra sorgusu (alt ağaç boyutu) | `src/ortak/arayuz.js` → `sira`, `Dugum.boyut` |
+| Puanı X–Y arasındakiler | `src/ortak/arayuz.js` → `aralik` |
+| BST / AVL / Heap | `src/agaclar/bst.js`, `src/agaclar/avl.js`, `src/heap/minHeap.js` |
+| BST ve AVL yükseklik/maliyet karşılaştırması | `src/deney/olcum.js`, Deney sekmesi |
+| Ortak 1: web ile etkileşimli simülasyon, durum görsel izlenir | `index.html`, `src/gorsel/` |
+| Ortak 2: ADT, temsil, invariant, maliyet | `rapor/README.md` taslağı |
+| Ortak 3: alternatif veri yapısı, ölçümle savunma | `src/alternatif/siraliDizi.js` (AVL'ye karşı); heap ile ilk 10 (ağaca karşı) |
+| Ortak 4: 100 ve 10.000 kayıtta davranış | `N_DEGERLERI` = 100 … 10.000 |
 
 ## Görev dağılımı
 
 | Üye | Sorumluluk | Dosyalar | Kodunu inceler |
 |---|---|---|---|
-| Üye 1 | Ortak sorgular (sıra, k-ıncı, aralık, ilk k), BST ekle/sil | `ortak/arayuz.py`, `agaclar/bst.py` | Üye 2 |
-| Üye 2 | AVL: rotasyonlar, ekle/sil, yükseklik + boyut güncelleme | `agaclar/avl.py` | Üye 1 |
-| Üye 3 | MinHeap, heap ile ilk 10, sıralama tablosu | `heap/min_heap.py`, `tablo.py` | Üye 4 |
-| Üye 4 | Deney ölçümü, grafikler, rapor birleştirme | `deney/olcum.py`, `deney/grafik.py`, `rapor/` | Üye 3 |
+| Üye 1 | Ortak sorgular (sıra, k-ıncı, aralık, ilk k), BST ekle/sil | `src/ortak/arayuz.js`, `src/agaclar/bst.js` | Üye 2 |
+| Üye 2 | AVL: rotasyonlar, ekle/sil, yükseklik + boyut, rotasyon olayları | `src/agaclar/avl.js` | Üye 1 |
+| Üye 3 | MinHeap, heap ile ilk 10, sıralama tablosu, arayüz geliştirmeleri | `src/heap/minHeap.js`, `src/tablo.js`, `src/gorsel/` | Üye 4 |
+| Üye 4 | Alternatif yapı (sıralı dizi), deney ölçümü, grafikler, rapor birleştirme | `src/alternatif/`, `src/deney/olcum.js`, `grafikCiz`, `rapor/` | Üye 3 |
 
 İsimleri buraya yazın: Üye 1 = …, Üye 2 = …, Üye 3 = …, Üye 4 = …
 
-Her dosyada `TODO (Üye N)` yazan yerler o kişinin işidir. **Hazır;
-değiştirmeden kullanın** yazan dosyalar (veri üretimi, testler, doğrulayıcı)
-ortaktır; değişiklik gerekiyorsa önce grupta konuşun.
+Her dosyada `TODO (Üye N)` yazan yerler o kişinin işidir. Yazılmamış her
+fonksiyon `YazilmadiHatasi` atar; arayüz bunu "henüz yazılmadı" diye gösterir,
+yani sayfa her zaman açılır. **Hazır; değiştirmeden kullanın** yazan dosyalar
+(veri üretimi, testler, doğrulayıcı) ortaktır.
 
 ## Ortak kurallar (sözleşme)
 
-Ayrıntısı `ortak/arayuz.py` dosyasının başında:
+Ayrıntısı `src/ortak/arayuz.js` dosyasının başında:
 
-- Oyuncu kimliği tam sayıdır (`int`).
-- Ağaç anahtarı `(-puan, oyuncu)`: yüksek puan önde, eşit puanda küçük numara önde.
-- Listeler `(puan, oyuncu)` demetleri döndürür, liderden sonuncuya.
-- Sıra 1'den başlar.
-- Ziyaret edilen her düğüm için tam bir kez `self._karsilastir(...)` çağrılır;
-  her tekli rotasyon 1 sayılır. Deneydeki maliyet bu sayaçlardan gelir.
-- BST ve ortak sorgular **döngüyle** yazılır. Artan veride BST derinliği n
-  olur ve özyineleme `RecursionError` verir.
+- Oyuncu kimliği tam sayıdır.
+- Sıralama: yüksek puan önde, eşit puanda küçük numara önde (`sirayaGore`).
+- Listeler `{puan, oyuncu}` döndürür, liderden sonuncuya. Sıra 1'den başlar.
+- Ziyaret edilen her düğüm için tam bir kez `this._karsilastir(...)` çağrılır
+  (sayaç + ekrandaki sarı yol); her tekli rotasyon 1 sayılır.
+- BST ve ortak sorgular **döngüyle** yazılır. Artan veride BST derinliği
+  10.000 olur ve özyineleme yığını taşırır.
 
 ## Kurulum ve çalıştırma
 
-Python 3.10 veya üstü gerekir.
+Node.js 18 veya üstü yeterli, `npm install` gerekmez.
 
 ```bash
 git clone https://github.com/aliandacerdass/VeriYap-lar-Proje13.git
@@ -62,39 +68,38 @@ git clone https://github.com/aliandacerdass/VeriYap-lar-Proje13.git
 cd VeriYap-lar-Proje13
 ```
 
-```bash
-pip install -r requirements.txt
-```
-
-Testler (başta hepsi kırmızıdır; her üye kendi kısmını yazdıkça yeşile döner):
+Simülasyon (sonra tarayıcıda http://localhost:8000):
 
 ```bash
-python -m pytest
+npm start
 ```
 
-Yalnızca kendi kısmınızın testleri:
+Testler (başta kırmızıdır; her üye kendi kısmını yazdıkça yeşile döner):
 
 ```bash
-python -m pytest -k "BST"
+npm test
 ```
+
+Yalnız bir dosyanın testleri:
 
 ```bash
-python -m pytest testler/test_heap.py
+node --test testler/heap.test.js
 ```
 
-Demo ve deney:
-
-```bash
-python tablo.py
-```
+Yalnız BST testleri:
 
 ```bash
-python -m deney.olcum
+node --test --test-name-pattern="BST" testler/agaclar.test.js
 ```
 
+Deney (terminal, `rapor/sonuclar.csv` yazar):
+
 ```bash
-python -m deney.grafik
+npm run deney
 ```
+
+Sunum için siteyi yayınlamak isterseniz: GitHub'da Settings → Pages →
+"Deploy from a branch" → `main`, `/ (root)`. Ek ayar gerekmez.
 
 ## Git ile çalışma düzeni
 
@@ -120,23 +125,25 @@ python -m deney.grafik
 
 5. Bir saatten fazla takılırsanız gruba yazın.
 
-## Takvim
+## Takvim (teslim 18 Aralık Cuma)
 
-| Hafta | Hedef |
+| Tarih | Hedef |
 |---|---|
-| 1 | Bu iskelet üzerinde anlaşma, arayüz donar, herkes kendi dalını açar |
-| 2 | BST, AVL, MinHeap yazılır; kendi testleri yeşil |
-| 3 | Birleştirme, `tablo.py` demosu, deneyler ve grafikler |
-| 4 | Rapor, sunum provası; teslimden 2 gün önce kod donar |
+| 3–4 Ara | İlk toplantı: iskelet üzerinde anlaşma, arayüz donar, herkes kendi dalını açar |
+| 5–9 Ara | BST, AVL, MinHeap, sıralı dizi, tablo yazılır; kendi testleri yeşil |
+| 10–13 Ara | Birleştirme, simülasyonda uçtan uca deneme, deney + grafikler |
+| 14–16 Ara | Rapor; 16 Ara akşamı kod donar |
+| 17 Ara | Raporun son okuması, sunum provası |
+| 18 Ara | Teslim |
 
 ## Beklenen deney sonuçları (artan veri)
 
-Sayaç sözleşmesine uyulursa sonuçlarınız bunlarla birebir tutmalı:
+Sayaç sözleşmesine uyulursa bu değerler birebir çıkmalı (testler de bunları
+kontrol eder). Sıralı dizinin "kaydırma" sayısı BST'nin karşılaştırma
+sayısına eşittir: ikisi de her eklemede tüm yapıyı geçer.
 
-| n | BST yükseklik | AVL yükseklik | BST karşılaştırma | AVL karşılaştırma | AVL rotasyon |
-|---:|---:|---:|---:|---:|---:|
-| 500 | 500 | 9 | 124.750 | 3.989 | 491 |
-| 1.000 | 1.000 | 10 | 499.500 | 8.977 | 990 |
-| 2.000 | 2.000 | 11 | 1.999.000 | 19.953 | 1.989 |
-| 4.000 | 4.000 | 12 | 7.998.000 | 43.905 | 3.988 |
-| 8.000 | 8.000 | 13 | 31.996.000 | 95.809 | 7.987 |
+| n | BST yükseklik | AVL yükseklik | BST karşılaştırma | AVL karşılaştırma | AVL rotasyon | Sıralı dizi kaydırma |
+|---:|---:|---:|---:|---:|---:|---:|
+| 100 | 100 | 7 | 4.950 | 573 | 93 | 4.950 |
+| 1.000 | 1.000 | 10 | 499.500 | 8.977 | 990 | 499.500 |
+| 10.000 | 10.000 | 14 | 49.995.000 | 123.617 | 9.986 | 49.995.000 |

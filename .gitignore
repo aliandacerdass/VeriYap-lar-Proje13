@@ -1,8 +1,4 @@
-__pycache__/
-*.pyc
-.pytest_cache/
-.venv/
-venv/
+node_modules/
+.DS_Store
 .idea/
 .vscode/
-.DS_Store

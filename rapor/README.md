@@ -1,25 +1,35 @@
 # Rapor taslağı
 
-Herkes kendi bölümünü yazar, Üye 4 birleştirir. Grafikler `rapor/sekiller/`
-klasörüne `python -m deney.grafik` ile üretilir.
+Herkes kendi bölümünü yazar, Üye 4 birleştirir. Ölçümler `npm run deney`
+ile `rapor/sonuclar.csv` dosyasına yazılır; grafikler Deney sekmesinden.
 
-1. **Giriş:** Problem, canlı sıralama tablosunun istenen sorguları. (Üye 4)
-2. **Tasarım:** Anahtar `(-puan, oyuncu)`, alt ağaç boyutu fikri, sınıf yapısı. (Üye 1)
-3. **BST:** Ekleme, silme, sıra / k-ıncı / aralık algoritmaları ve karmaşıklıkları. (Üye 1)
-4. **AVL:** Dört rotasyon durumu (şekillerle), yükseklik ve boyut güncelleme, silmede dengeleme. (Üye 2)
-5. **Heap:** Dizi tabanlı min-heap, k elemanlı pencereyle ilk 10, AVL'den okumayla karşılaştırma. (Üye 3)
-6. **Sıralama tablosu ve demo:** Puan güncelleme akışı, örnek ekran çıktısı. (Üye 3)
-7. **Deney:** Yöntem (n değerleri, veri türleri, ölçülenler), tablo, grafikler. (Üye 4)
-8. **Sonuç ve yorum:** Artan veride BST neden zincir olur, AVL neden O(log n) kalır;
-   rastgele veride fark neden küçülür. (Herkes)
+Ortak şart 2 gereği **her veri yapısı için dört başlık** zorunlu:
+**ADT arayüzü, temsil, değişmez (invariant), operasyon maliyetleri (zaman ve bellek).**
 
-## Karmaşıklık tablosu (rapora girecek)
+## Bölümler
 
-| İşlem | BST ortalama | BST en kötü (artan veri) | AVL |
-|---|---|---|---|
-| Ekle / sil / güncelle | O(log n) | O(n) | O(log n) |
-| Sıra sorgusu | O(log n) | O(n) | O(log n) |
-| k. oyuncu | O(log n) | O(n) | O(log n) |
-| İlk 10 | O(log n + 10) | O(n) | O(log n + 10) |
-| X–Y aralığı (m sonuç) | O(log n + m) | O(n) | O(log n + m) |
-| İlk 10, heap ile | O(n log 10) | O(n log 10) | O(n log 10) |
+1. **Giriş:** Problem ve istenen sorgular; simülasyonun ekran görüntüsü. (Üye 4)
+2. **Tasarım:** Sıralama kuralı (`sirayaGore`), alt ağaç boyutu fikri, modül yapısı, sayaç sözleşmesi. (Üye 1)
+3. **BST** (Üye 1) — ADT, temsil, değişmez, maliyet.
+4. **AVL** (Üye 2) — aynı dört başlık + dört rotasyon durumu, şekillerle (simülasyondan ekran görüntüsü).
+5. **Heap** (Üye 3) — aynı dört başlık + k elemanlı pencereyle ilk 10.
+6. **Sıralama tablosu ve simülasyon** (Üye 3) — puan güncelleme akışı, arayüzün neyi gösterdiği.
+7. **Alternatif yapı: sıralı dizi** (Üye 4) — aynı dört başlık.
+8. **Deney** (Üye 4) — yöntem (n değerleri, artan/rastgele veri, ölçülenler), tablo, grafikler.
+9. **Seçim vakaları** (Ortak şart 3, herkes):
+   - Sıra sorgusu için AVL mi, sıralı dizi mi? Sıralı dizide sorgu O(log n) ama her güncelleme O(n) kaydırma. Ölçümle: güncelleme sıksa AVL.
+   - İlk 10 için ağaçtan okuma mı, heap mi? Ağaç hazırsa O(log n + 10); heap tek seferlik taramada O(n log 10). Ölçümle karşılaştırın.
+   - Dengesiz BST neden seçilmez? Artan veride ölçülen 49.995.000 ve 123.617 karşılaştırma.
+10. **Ölçek: 100 ve 10.000 kayıt** (Ortak şart 4, herkes) — n 100 kat artınca BST'de maliyet yaklaşık 10.000 kat, AVL'de yaklaşık 200 kat artar; nedenini açıklayın. Rastgele veride BST'nin neden iyi davrandığını da yorumlayın.
+11. **Sonuç.**
+
+## Doldurulacak özet tablo
+
+| Yapı | Temsil | Değişmez | Ekle/sil | Sıra | İlk 10 | X–Y aralığı | Bellek |
+|---|---|---|---|---|---|---|---|
+| BST | Düğüm: puan, oyuncu, sol, sağ, boyut | sol < düğüm < sağ (sıralama kuralına göre); boyut = alt ağaç düğüm sayısı | ort. O(log n), en kötü O(n) | ort. O(log n), en kötü O(n) | O(h + 10) | O(h + m) | O(n) |
+| AVL | BST + yükseklik alanı | BST değişmezleri + her düğümde \|denge\| ≤ 1 | O(log n) | O(log n) | O(log n + 10) | O(log n + m) | O(n) |
+| Min-heap | Dizi; çocuklar 2i+1, 2i+2 | Ebeveyn çocuklarından önce gelir | O(log k) | — | tarama O(n log k) | — | O(k) |
+| Sıralı dizi | Liderden sonuncuya dizi | Dizi her an sıralı | O(n) kaydırma | O(log n) | O(10) | O(log n + m) | O(n) |
+
+h = ağaç yüksekliği, m = aralıktaki kayıt sayısı, k = 10.
